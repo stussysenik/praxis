@@ -10,7 +10,8 @@ export function Editor({ value, onChange }: { value: string; onChange: (v: strin
   const host = useRef<HTMLDivElement>(null)
   const view = useRef<EditorView | null>(null)
   const onChangeRef = useRef(onChange)
-  onChangeRef.current = onChange
+  // Keep the ref in sync with the latest onChange prop outside of render.
+  useEffect(() => { onChangeRef.current = onChange })
 
   useEffect(() => {
     if (!host.current) return

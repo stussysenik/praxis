@@ -9,7 +9,7 @@ export function deepEqual(a: unknown, b: unknown): boolean {
   if (a && b && typeof a === 'object') {
     const ka = Object.keys(a as object), kb = Object.keys(b as object)
     if (ka.length !== kb.length) return false
-    return ka.every((k) => deepEqual((a as any)[k], (b as any)[k]))
+    return ka.every((k) => deepEqual((a as Record<string, unknown>)[k], (b as Record<string, unknown>)[k]))
   }
   return false
 }

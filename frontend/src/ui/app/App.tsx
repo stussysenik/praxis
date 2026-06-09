@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import styled from 'styled-components'
 import { t } from '../system/theme'
 import { GlobalStyle } from '../system/GlobalStyle'
+import { Callout } from '../system/primitives'
 import { useLessonStore } from '../lesson/useLessonStore'
 import { LessonRenderer } from '../lesson/LessonRenderer'
 
@@ -24,7 +25,7 @@ function withViewTransition(fn: () => void) {
 
 export function App() {
   const [lessonId] = useState('rendering-path-1')
-  const { lesson, mastery, dispatch, grade } = useLessonStore(lessonId)
+  const { lesson, mastery, nowMs, error, dispatch, grade } = useLessonStore(lessonId)
 
   useEffect(() => {
     if (lesson) withViewTransition(() => {})
@@ -37,8 +38,14 @@ export function App() {
         <span className="brand">Praxis</span>
         <span className="muted">The Rendering Path</span>
       </Header>
-      {lesson ? (
-        <LessonRenderer lesson={lesson} mastery={mastery} dispatch={dispatch} grade={grade} />
+      {error ? (
+        <div style={{ padding: 'var(--space-5)' }}>
+          <Callout $tone="bad">
+            <strong>Could not load lesson.</strong> {error}
+          </Callout>
+        </div>
+      ) : lesson ? (
+        <LessonRenderer lesson={lesson} mastery={mastery} nowMs={nowMs} dispatch={dispatch} grade={grade} />
       ) : (
         <p style={{ padding: 'var(--space-5)' }}>Loading…</p>
       )}

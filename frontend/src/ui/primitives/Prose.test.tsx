@@ -3,11 +3,13 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { Prose } from './Prose'
 
+type IntersectionCallback = (entries: { isIntersecting: boolean }[]) => void
+
 // jsdom lacks IntersectionObserver — stub it so onView fires immediately.
 beforeEach(() => {
-  ;(globalThis as any).IntersectionObserver = class {
-    cb: any
-    constructor(cb: any) { this.cb = cb }
+  ;(globalThis as { IntersectionObserver?: unknown }).IntersectionObserver = class {
+    cb: IntersectionCallback
+    constructor(cb: IntersectionCallback) { this.cb = cb }
     observe() { this.cb([{ isIntersecting: true }]) }
     disconnect() {}
     unobserve() {}

@@ -34,6 +34,7 @@ export function createPlayProgressGateway(base = BASE): ProgressGateway {
     async loadCards(): Promise<Card[]> {
       return []
     },
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars -- server derives its own timestamp; interface requires the param
     async reviewCard(conceptId: string, grade: Grade, _now: number): Promise<Card> {
       const res = await fetch(`${base}/api/srs/review`, {
         method: 'POST',

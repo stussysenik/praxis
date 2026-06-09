@@ -18,10 +18,10 @@ const tc = (over: Partial<TestCase> = {}): TestCase => ({
 describe('runCode timeout / infinite-loop kill', () => {
   // Keep a reference to the original Worker (undefined in jsdom, but restore
   // cleanly regardless so we don't pollute other test files).
-  const originalWorker = (globalThis as any).Worker
+  const originalWorker = (globalThis as { Worker?: unknown }).Worker
 
   afterEach(() => {
-    ;(globalThis as any).Worker = originalWorker
+    ;(globalThis as { Worker?: unknown }).Worker = originalWorker
     vi.useRealTimers()
   })
 
@@ -45,7 +45,7 @@ describe('runCode timeout / infinite-loop kill', () => {
       }
     }
 
-    ;(globalThis as any).Worker = FakeWorker
+    ;(globalThis as { Worker?: unknown }).Worker = FakeWorker
 
     const tests = [tc()]
     // Use a very short timeout so the test stays fast.

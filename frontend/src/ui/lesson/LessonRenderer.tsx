@@ -25,10 +25,11 @@ const Page = styled.main`
 `
 
 export function LessonRenderer({
-  lesson, mastery, dispatch, grade,
+  lesson, mastery, nowMs, dispatch, grade,
 }: {
   lesson: Lesson
   mastery: MasteryState
+  nowMs: number
   dispatch: (e: Event) => void
   grade: (conceptId: string, g: Grade) => void
 }) {
@@ -67,7 +68,7 @@ export function LessonRenderer({
           cards={Object.values(mastery.cards)}
           mastery={mastery.mastery}
           titles={concepts}
-          now={Date.now()}
+          now={nowMs}
           onGrade={grade}
         />
       </Stack>
