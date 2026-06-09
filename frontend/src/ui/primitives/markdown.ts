@@ -1,11 +1,14 @@
 // frontend/src/ui/primitives/markdown.ts
 // Tiny safe markdown subset → AST. No raw HTML — text is rendered as React
 // children (auto-escaped), so injection is impossible by construction.
+export type CalloutTone = 'info' | 'ok' | 'bad'
+
 export type MdNode =
   | { type: 'heading'; level: number; text: string }
   | { type: 'p'; text: string }
   | { type: 'code'; text: string }
   | { type: 'ul'; items: string[] }
+  | { type: 'callout'; tone: CalloutTone; text: string }
 
 export function parseMarkdown(src: string): MdNode[] {
   const lines = src.replace(/\r\n/g, '\n').split('\n')
@@ -36,10 +39,37 @@ export function parseMarkdown(src: string): MdNode[] {
       out.push({ type: 'ul', items })
       continue
     }
+    // callout — one or more consecutive `> ` blockquote lines.
+    // Tone is encoded in a leading `[!NOTE]`, `[!OK]`, or `[!BAD]` marker on
+    // the first blockquote line; plain `> text` defaults to 'info'.
+    // Examples:
+    //   > A plain info callout
+    //   > [!OK] Success — all tests passed
+    //   > [!BAD] Watch out for this footgun
+    if (/^>\s/.test(line) || line === '>') {
+      const buf: string[] = []
+      while (i < lines.length && (/^>\s/.test(lines[i]) || lines[i] === '>')) {
+        buf.push(lines[i].replace(/^>\s?/, ''))
+        i++
+      }
+      const full = buf.join(' ').trim()
+      const toneMatch = /^\[!(NOTE|INFO|OK|BAD)\]\s*/i.exec(full)
+      let tone: CalloutTone = 'info'
+      let text = full
+      if (toneMatch) {
+        const marker = toneMatch[1].toUpperCase()
+        if (marker === 'OK') tone = 'ok'
+        else if (marker === 'BAD') tone = 'bad'
+        text = full.slice(toneMatch[0].length)
+      }
+      out.push({ type: 'callout', tone, text })
+      continue
+    }
     // paragraph (gather until blank)
     const buf: string[] = []
     while (i < lines.length && lines[i].trim() !== '' && !lines[i].startsWith('```') &&
-      !/^(#{1,6})\s/.test(lines[i]) && !/^[-*]\s/.test(lines[i])) {
+      !/^(#{1,6})\s/.test(lines[i]) && !/^[-*]\s/.test(lines[i]) &&
+      !/^>\s/.test(lines[i]) && lines[i] !== '>') {
       buf.push(lines[i]); i++
     }
     out.push({ type: 'p', text: buf.join(' ') })

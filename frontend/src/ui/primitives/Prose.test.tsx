@@ -34,4 +34,26 @@ describe('<Prose>', () => {
     // the literal text is shown, no actual <b> element created from md
     expect(screen.getByText('<b>x</b>')).toBeInTheDocument()
   })
+
+  it('renders a plain blockquote as an info callout', () => {
+    render(<Prose id="b" md={'> This is a note'} onView={() => {}} />)
+    expect(screen.getByText('This is a note')).toBeInTheDocument()
+  })
+
+  it('renders > [!OK] callout using the DS Callout component', () => {
+    render(<Prose id="b" md={'> [!OK] Great job'} onView={() => {}} />)
+    expect(screen.getByText('Great job')).toBeInTheDocument()
+  })
+
+  it('renders > [!BAD] callout using the DS Callout component', () => {
+    render(<Prose id="b" md={'> [!BAD] Danger zone'} onView={() => {}} />)
+    expect(screen.getByText('Danger zone')).toBeInTheDocument()
+  })
+
+  it('does not inject html from callout text', () => {
+    render(<Prose id="b" md={'> <script>alert(1)</script>'} onView={() => {}} />)
+    // literal text visible, no live script element
+    expect(screen.getByText('<script>alert(1)</script>')).toBeInTheDocument()
+    expect(document.querySelector('script')).toBeNull()
+  })
 })
