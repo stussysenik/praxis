@@ -8,12 +8,12 @@ import { quizInit, quizReducer } from '../../state/machines/quizMachine'
 
 type QuizBlock = Extract<Block, { kind: 'quiz' }>
 
-const ChoiceBtn = styled.button<{ state?: 'right' | 'wrong' | 'idle' }>`
+const ChoiceBtn = styled.button<{ $state?: 'right' | 'wrong' | 'idle' }>`
   text-align: left; font: inherit; cursor: pointer;
   padding: ${t.space(3)} ${t.space(4)};
   border-radius: ${t.radiusSm};
   background: ${t.color.bg};
-  border: 1px solid ${(p) => (p.state === 'right' ? t.color.ok : p.state === 'wrong' ? t.color.bad : t.color.line)};
+  border: 1px solid ${(p) => (p.$state === 'right' ? t.color.ok : p.$state === 'wrong' ? t.color.bad : t.color.line)};
   transition: border-color ${t.durFast} ${t.ease};
   &:disabled { cursor: default; }
   &:hover:not(:disabled) { border-color: ${t.color.accent}; }
@@ -45,7 +45,7 @@ export function Quiz({
           const isAnswer = c.id === block.answer
           const tone = !answered ? 'idle' : isAnswer ? 'right' : isChosen ? 'wrong' : 'idle'
           return (
-            <ChoiceBtn key={c.id} state={tone} disabled={answered} onClick={() => choose(c.id)}>
+            <ChoiceBtn key={c.id} $state={tone} disabled={answered} onClick={() => choose(c.id)}>
               {c.label}
             </ChoiceBtn>
           )
