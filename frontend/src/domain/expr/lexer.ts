@@ -23,6 +23,16 @@ export function lex(src: string): Token[] {
     if (isDigit(c) || (c === '.' && isDigit(src[i + 1]))) {
       let j = i + 1
       while (j < src.length && (isDigit(src[j]) || src[j] === '.')) j++
+      // Consume optional scientific-notation exponent: [eE][+-]?digits
+      if (j < src.length && (src[j] === 'e' || src[j] === 'E')) {
+        let k = j + 1
+        if (k < src.length && (src[k] === '+' || src[k] === '-')) k++
+        if (k < src.length && isDigit(src[k])) {
+          while (k < src.length && isDigit(src[k])) k++
+          j = k
+        }
+        // If no digits follow the [eE][+-]?, leave j as-is (bare 'e' stays as identifier)
+      }
       const num = Number(src.slice(i, j))
       if (Number.isNaN(num)) throw new ExprError(`bad number at ${i}`)
       out.push({ t: 'num', v: num })

@@ -28,9 +28,9 @@ export function evaluate(ast: Ast, scope: Record<string, number>): number {
         case '*': return l * r
         case '/': return l / r
         case '^': return Math.pow(l, r)
+        default: throw new ExprError(`unknown operator '${(ast as { op: string }).op}'`)
       }
     }
-    // eslint-disable-next-line no-fallthrough
     case 'call': {
       const fn = FNS[ast.name]
       if (!fn) throw new ExprError(`unknown function '${ast.name}'`)

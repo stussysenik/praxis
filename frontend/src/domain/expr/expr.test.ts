@@ -41,4 +41,15 @@ describe('expr', () => {
   it('division by zero yields Infinity, not a throw (caller skips NaN/Inf samples)', () => {
     expect(evaluate(compile('1/0'), {})).toBe(Infinity)
   })
+
+  it('parses scientific notation numbers correctly', () => {
+    expect(evaluate(compile('1e-3'), {})).toBeCloseTo(0.001)
+    expect(evaluate(compile('2.5e3'), {})).toBeCloseTo(2500)
+    expect(evaluate(compile('1e10'), {})).toBeCloseTo(1e10)
+  })
+
+  it('constant e and exp() are unaffected by scientific-notation lexing', () => {
+    expect(evaluate(compile('e'), {})).toBeCloseTo(Math.E)
+    expect(evaluate(compile('exp(1)'), {})).toBeCloseTo(Math.E)
+  })
 })
