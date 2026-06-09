@@ -16,7 +16,9 @@ export function playgroundInit(starter: string): PlaygroundState {
 export function playgroundReducer(state: PlaygroundState, e: Event): PlaygroundState {
   switch (e.t) {
     case 'CODE_EDITED':
-      return { ...state, src: e.src, status: 'idle' }
+      // Editing invalidates the previous run: clear stale results so the UI
+      // never shows green/red feedback for code the learner has since changed.
+      return { ...state, src: e.src, status: 'idle', results: [], passedAll: false }
     case 'CODE_RAN':
       return { ...state, status: 'running' }
     case 'CODE_RESULT':

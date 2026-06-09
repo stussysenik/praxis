@@ -12,9 +12,16 @@ describe('playgroundMachine', () => {
 
   it('edits update source and reset stale results', () => {
     let s = playgroundInit('a')
+    // run first so there are stale results to clear
+    s = playgroundReducer(s, {
+      t: 'CODE_RESULT', blockId: 'p', conceptId: 'c',
+      results: [{ id: 't', name: 'n', pass: true }], passedAll: true,
+    })
     s = playgroundReducer(s, { t: 'CODE_EDITED', blockId: 'p', src: 'b' })
     expect(s.src).toBe('b')
     expect(s.status).toBe('idle')
+    expect(s.results).toEqual([])
+    expect(s.passedAll).toBe(false)
   })
 
   it('running sets status to running, result fills in', () => {

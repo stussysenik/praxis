@@ -7,7 +7,9 @@ export type GraphState = { specs: ParamSpec[]; values: Record<string, number> }
 export function graphInit(specs: ParamSpec[]): GraphState {
   const values: Record<string, number> = {}
   for (const p of specs) values[p.name] = p.init
-  return { specs, values }
+  // Defensive copy: own the specs array so later caller-side mutation can't
+  // silently change machine state.
+  return { specs: [...specs], values }
 }
 
 export function graphReducer(state: GraphState, e: Event): GraphState {
