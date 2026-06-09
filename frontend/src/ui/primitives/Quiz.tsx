@@ -37,9 +37,9 @@ export function Quiz({
   }
 
   return (
-    <Stack gap={3}>
+    <Stack $gap={3}>
       <strong>{block.prompt}</strong>
-      <Stack gap={2}>
+      <Stack $gap={2}>
         {block.choices.map((c) => {
           const isChosen = state.chosen === c.id
           const isAnswer = c.id === block.answer
@@ -51,8 +51,8 @@ export function Quiz({
           )
         })}
       </Stack>
-      {state.status === 'correct' && <Callout tone="ok">Correct — <span>{block.explain}</span></Callout>}
-      {state.status === 'incorrect' && <Callout tone="bad">Not quite — <span>{block.explain}</span></Callout>}
+      {state.status === 'correct' && <Callout $tone="ok">Correct — <span>{block.explain}</span></Callout>}
+      {state.status === 'incorrect' && <Callout $tone="bad">Not quite — <span>{block.explain}</span></Callout>}
     </Stack>
   )
 }

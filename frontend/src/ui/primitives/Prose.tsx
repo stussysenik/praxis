@@ -60,7 +60,7 @@ export function Prose({ id, md, onView }: { id: string; md: string; onView: (id:
           case 'p': return <p key={i}><Inline text={n.text} /></p>
           case 'code': return <pre key={i}><code>{n.text}</code></pre>
           case 'ul': return <ul key={i}>{n.items.map((it, j) => <li key={j}><Inline text={it} /></li>)}</ul>
-          case 'callout': return <Callout key={i} tone={n.tone}><Inline text={n.text} /></Callout>
+          case 'callout': return <Callout key={i} $tone={n.tone}><Inline text={n.text} /></Callout>
         }
       })}
     </Wrap>

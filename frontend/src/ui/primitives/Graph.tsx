@@ -38,16 +38,16 @@ export function Graph({
   }
 
   return (
-    <Stack gap={3}>
+    <Stack $gap={3}>
       <code style={{ fontFamily: 'var(--font-mono)' }}>y = {block.expr}</code>
       {error ? (
-        <Callout tone="bad">Invalid expression: {error}</Callout>
+        <Callout $tone="bad">Invalid expression: {error}</Callout>
       ) : (
         <Svg viewBox={`0 0 ${BOX.w} ${BOX.h}`} role="img" aria-label={`plot of ${block.expr}`}>
           <path d={path} />
         </Svg>
       )}
-      <Stack gap={2}>
+      <Stack $gap={2}>
         {block.params.map((p) => (
           <Row key={p.name}>
             <span>{p.name}</span>

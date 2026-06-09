@@ -2,10 +2,10 @@
 import styled, { css } from 'styled-components'
 import { t } from './theme'
 
-export const Stack = styled.div<{ gap?: 1 | 2 | 3 | 4 | 5 | 6; row?: boolean }>`
+export const Stack = styled.div<{ $gap?: 1 | 2 | 3 | 4 | 5 | 6; $row?: boolean }>`
   display: flex;
-  flex-direction: ${(p) => (p.row ? 'row' : 'column')};
-  gap: ${(p) => t.space(p.gap ?? 3)};
+  flex-direction: ${(p) => (p.$row ? 'row' : 'column')};
+  gap: ${(p) => t.space(p.$gap ?? 3)};
 `
 
 export const Card = styled.section`
@@ -15,7 +15,7 @@ export const Card = styled.section`
   padding: ${t.space(5)};
 `
 
-export const Button = styled.button<{ variant?: 'solid' | 'ghost' }>`
+export const Button = styled.button<{ $variant?: 'solid' | 'ghost' }>`
   appearance: none;
   font: inherit;
   font-size: ${t.type(1)};
@@ -24,7 +24,7 @@ export const Button = styled.button<{ variant?: 'solid' | 'ghost' }>`
   cursor: pointer;
   transition: background ${t.durFast} ${t.ease}, opacity ${t.durFast} ${t.ease};
   ${(p) =>
-    p.variant === 'ghost'
+    p.$variant === 'ghost'
       ? css`
           background: transparent;
           color: ${t.color.ink};
@@ -49,9 +49,9 @@ export const Field = styled.input`
   &:user-invalid { border-color: ${t.color.bad}; }
 `
 
-export const Callout = styled.div<{ tone?: 'info' | 'ok' | 'bad' }>`
+export const Callout = styled.div<{ $tone?: 'info' | 'ok' | 'bad' }>`
   border-left: 3px solid
-    ${(p) => (p.tone === 'ok' ? t.color.ok : p.tone === 'bad' ? t.color.bad : t.color.accent)};
+    ${(p) => (p.$tone === 'ok' ? t.color.ok : p.$tone === 'bad' ? t.color.bad : t.color.accent)};
   background: ${t.color.surface};
   padding: ${t.space(3)} ${t.space(4)};
   border-radius: ${t.radiusSm};

@@ -25,20 +25,20 @@ export function Mastery({
   const due = cards.filter((c) => isDue(c, now))
   return (
     <CardBox>
-      <Stack gap={4}>
+      <Stack $gap={4}>
         <strong>{due.length} due today</strong>
-        <Stack gap={3}>
+        <Stack $gap={3}>
           {cards.map((c) => (
             <Concept key={c.conceptId}>
-              <Stack gap={1}>
+              <Stack $gap={1}>
                 <span>{titles[c.conceptId] ?? c.conceptId}</span>
                 <Bar><span style={{ width: `${Math.round((mastery[c.conceptId] ?? 0) * 100)}%` }} /></Bar>
               </Stack>
               {isDue(c, now) ? (
-                <Stack gap={1} row>
-                  <Button variant="ghost" onClick={() => onGrade(c.conceptId, 1)}>Again</Button>
-                  <Button variant="ghost" onClick={() => onGrade(c.conceptId, 3)}>Good</Button>
-                  <Button variant="ghost" onClick={() => onGrade(c.conceptId, 4)}>Easy</Button>
+                <Stack $gap={1} $row>
+                  <Button $variant="ghost" onClick={() => onGrade(c.conceptId, 1)}>Again</Button>
+                  <Button $variant="ghost" onClick={() => onGrade(c.conceptId, 3)}>Good</Button>
+                  <Button $variant="ghost" onClick={() => onGrade(c.conceptId, 4)}>Easy</Button>
                 </Stack>
               ) : (
                 <span style={{ color: 'var(--color-muted)', fontSize: 'var(--type-0)' }}>scheduled</span>

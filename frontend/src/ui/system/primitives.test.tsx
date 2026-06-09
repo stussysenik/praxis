@@ -11,7 +11,7 @@ describe('system primitives', () => {
   })
 
   it('renders a callout with a tone', () => {
-    render(<Callout tone="ok">Nice</Callout>)
+    render(<Callout $tone="ok">Nice</Callout>)
     expect(screen.getByText('Nice')).toBeInTheDocument()
   })
 })
