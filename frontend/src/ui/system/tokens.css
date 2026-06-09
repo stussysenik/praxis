@@ -1,0 +1,41 @@
+/* frontend/src/ui/system/tokens.css
+   The design-system substrate. Native CSS custom properties are the single
+   source of truth; styled-components and UnoCSS both read from here. Light only. */
+:root {
+  /* spacing — 4px base modular scale */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px;
+
+  /* radius */
+  --radius: 10px; --radius-sm: 6px;
+
+  /* type — modular scale ~1.2 */
+  --type-0: 0.833rem; --type-1: 1rem; --type-2: 1.2rem;
+  --type-3: 1.44rem; --type-4: 1.728rem; --type-5: 2.074rem;
+  --leading: 1.6;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace;
+
+  /* color — single light theme, one accent */
+  --color-bg: #ffffff;
+  --color-surface: #f7f8f9;
+  --color-ink: #15181c;
+  --color-muted: #5b6470;
+  --color-line: #e4e7eb;
+  --accent: #2f6df6;
+  --accent-ink: #ffffff;
+  --ok: #1a7f4b;
+  --bad: #c0392b;
+
+  /* motion */
+  --ease-standard: cubic-bezier(.2, 0, 0, 1);
+  --dur-fast: 120ms;
+  --dur: 200ms;
+}
+
+/* native cross-fade for route/lesson View Transitions */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--dur);
+  animation-timing-function: var(--ease-standard);
+}
