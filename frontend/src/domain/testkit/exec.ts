@@ -17,12 +17,17 @@ export function deepEqual(a: unknown, b: unknown): boolean {
 export function execTests(src: string, tests: TestCase[]): TestResult[] {
   let sandbox: Record<string, unknown>
   try {
-    // No "use strict" here: learner code uses __exports (undeclared var), which
-    // strict mode would reject. The factory call(ctx) binds `this` to ctx so
-    // undeclared assignments land on ctx rather than leaking to globalThis.
-    const factory = new Function(`${src}\n;return (typeof __exports !== "undefined") ? __exports : this;`)
-    const ctx: Record<string, unknown> = {}
-    sandbox = (factory.call(ctx) as Record<string, unknown>) ?? ctx
+    // No "use strict" here: learner code may use `__exports = {...}` as a
+    // CommonJS-style export pattern and strict mode would reject the `with`
+    // statement used for test calls below.
+    //
+    // Isolation: `var __exports = {}` is declared at the top of the generated
+    // function body so the assignment is always a write to a LOCAL variable,
+    // not to globalThis. Each execTests() call gets its own fresh function
+    // activation, so `__exports` is reset to `{}` on every run — no cross-run
+    // state leaks between learner submissions in the same JS realm.
+    const factory = new Function(`var __exports = {};\n${src}\n;return __exports;`)
+    sandbox = (factory() as Record<string, unknown>) ?? {}
   } catch (e) {
     return tests.map((t) => ({ id: t.id, name: t.name, pass: false, error: `compile error: ${(e as Error).message}` }))
   }
