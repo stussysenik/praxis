@@ -1,0 +1,5 @@
+GET     /api/lessons          controllers.LessonController.list
+GET     /api/lessons/:id      controllers.LessonController.get(id: String)
+GET     /api/progress         controllers.ProgressController.list
+POST    /api/progress         controllers.ProgressController.upsert
+POST    /api/srs/review       controllers.SrsController.review
